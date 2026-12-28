@@ -1,0 +1,296 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ArgonCalculator.ViewModels"
+        xmlns:models="using:ArgonCalculator.Models"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="ArgonCalculator.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="ArgonCalculator — версия 7.0.1"
+        Icon="/Assets/argoncalculator.ico"
+        Width="468"
+        Height="790"
+        MinWidth="430"
+        MinHeight="720"
+        MaxWidth="468"
+        MaxHeight="790"
+        CanResize="False"
+        Background="#F2F6FC"
+        FontFamily="fonts:FiveKa#5ka Sans Design"
+        FontWeight="Normal">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <Grid>
+        <Grid Margin="20" RowDefinitions="Auto,Auto,*">
+            <!-- Brand header and mode/history controls -->
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" Margin="10,0,0,14">
+                <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="1">
+                    <TextBlock Text="ArgonCalculator" FontSize="19" FontWeight="Bold" />
+                    <TextBlock Text="Версия 7.0.1" FontSize="13" Foreground="#73839B" Margin="10,0,0,0" />
+                </StackPanel>
+                <Button Grid.Column="1" Classes="headerAction"
+                        Margin="8,0,6,0" Content="{Binding ModeToggleText}"
+                        Command="{Binding ToggleModeCommand}" ToolTip.Tip="Переключить режим калькулятора" />
+                <Button Grid.Column="2" Classes="headerAction"
+                        Content="История" Command="{Binding ToggleHistoryCommand}"
+                        ToolTip.Tip="Журнал вычислений" />
+            </Grid>
+
+            <!-- Shared display -->
+            <Border Grid.Row="1" Background="#0D1D33" CornerRadius="20"
+                    Padding="18,14" Height="118" Margin="0,0,0,14">
+                <Grid RowDefinitions="Auto,*">
+                    <TextBlock Text="ВЫРАЖЕНИЕ" FontSize="13" FontWeight="Bold" Foreground="#8EA7C8"
+                               LetterSpacing="1" />
+                    <TextBlock Grid.Row="1" Text="{Binding Calculations}"
+                               FontSize="43" Foreground="#F5F8FF"
+                               TextAlignment="Right" VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" />
+                </Grid>
+            </Border>
+
+            <!-- Standard calculator -->
+            <Grid Grid.Row="2" IsVisible="{Binding IsStandardMode}"
+                  RowDefinitions="Auto,Auto,*">
+                <Border Grid.Row="0" Background="#FFFFFF" BorderBrush="#E1E9F4"
+                        BorderThickness="1" CornerRadius="20" Padding="5" Margin="0,0,0,10">
+                    <Grid ColumnDefinitions="*,*,*">
+                        <Button Grid.Column="0" Padding="0,10" Classes="memory" Content="MC"
+                                Command="{Binding ClearMemoryCommand}" />
+                        <Button Grid.Column="1" Classes="memory" Content="MR"
+                                Command="{Binding ReadMemoryCommand}" />
+                        <Button Grid.Column="2" Classes="memory" Content="MS"
+                                Command="{Binding SaveMemoryCommand}" />
+                    </Grid>
+                </Border>
+
+                <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*" Height="54" Margin="-4,0,-4,8">
+                    <Button Grid.Column="0" Classes="function" Margin="4" Content="AC"
+                            Command="{Binding ClearAllCommand}" />
+                    <Button Grid.Column="1" Classes="function" Margin="4" Content="DEL"
+                            Command="{Binding ClearCommand}" />
+                    <Button Grid.Column="2" Classes="function" Margin="4" Content="x²"
+                            Command="{Binding SquareCommand}" />
+                    <Button Grid.Column="3" Classes="function" Margin="4" Content="%"
+                            Command="{Binding SearchPercentCommand}" />
+                </Grid>
+
+                <Grid Grid.Row="2" RowDefinitions="*,*,*,*,*" ColumnDefinitions="*,*,*,*"
+                      Margin="-4,-2,-4,-4">
+                    <Button Grid.Row="0" Grid.Column="0" Classes="number" Margin="4" Content="7"
+                            Command="{Binding NumberCommand}" CommandParameter="7" />
+                    <Button Grid.Row="0" Grid.Column="1" Classes="number" Margin="4" Content="8"
+                            Command="{Binding NumberCommand}" CommandParameter="8" />
+                    <Button Grid.Row="0" Grid.Column="2" Classes="number" Margin="4" Content="9"
+                            Command="{Binding NumberCommand}" CommandParameter="9" />
+                    <Button Grid.Row="0" Grid.Column="3" Classes="operator" Margin="4" Content="÷"
+                            Command="{Binding DivisionCommand}" />
+
+                    <Button Grid.Row="1" Grid.Column="0" Classes="number" Margin="4" Content="4"
+                            Command="{Binding NumberCommand}" CommandParameter="4" />
+                    <Button Grid.Row="1" Grid.Column="1" Classes="number" Margin="4" Content="5"
+                            Command="{Binding NumberCommand}" CommandParameter="5" />
+                    <Button Grid.Row="1" Grid.Column="2" Classes="number" Margin="4" Content="6"
+                            Command="{Binding NumberCommand}" CommandParameter="6" />
+                    <Button Grid.Row="1" Grid.Column="3" Classes="operator" Margin="4" Content="×"
+                            Command="{Binding MultiplicationCommand}" />
+
+                    <Button Grid.Row="2" Grid.Column="0" Classes="number" Margin="4" Content="1"
+                            Command="{Binding NumberCommand}" CommandParameter="1" />
+                    <Button Grid.Row="2" Grid.Column="1" Classes="number" Margin="4" Content="2"
+                            Command="{Binding NumberCommand}" CommandParameter="2" />
+                    <Button Grid.Row="2" Grid.Column="2" Classes="number" Margin="4" Content="3"
+                            Command="{Binding NumberCommand}" CommandParameter="3" />
+                    <Button Grid.Row="2" Grid.Column="3" Classes="operator" Margin="4" Content="−"
+                            Command="{Binding SubtractionCommand}" />
+
+                    <Button Grid.Row="3" Grid.Column="0" Classes="function" Margin="4" Content="±"
+                            Command="{Binding ChangeSymbolCommand}" />
+                    <Button Grid.Row="3" Grid.Column="1" Classes="number" Margin="4" Content="00"
+                            Command="{Binding NumberCommand}" CommandParameter="00" />
+                    <Button Grid.Row="3" Grid.Column="2" Classes="number" Margin="4" Content="0"
+                            Command="{Binding NumberCommand}" CommandParameter="0" />
+                    <Button Grid.Row="3" Grid.Column="3" Classes="operator" Margin="4" Content="+"
+                            Command="{Binding AdditionCommand}" />
+
+                    <Button Grid.Row="4" Grid.Column="0" Classes="number" Margin="4" Content="."
+                            Command="{Binding NumberCommand}" CommandParameter="." />
+                    <Button Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" Classes="equals" Margin="4"
+                            Content="=" Command="{Binding EqualsCommand}" />
+                </Grid>
+            </Grid>
+
+            <!-- Engineering calculator -->
+            <Grid Grid.Row="2" IsVisible="{Binding IsEngineeringMode}" RowDefinitions="Auto,Auto,*">
+                <Grid Grid.Row="0" ColumnDefinitions="52,44,*,*,*,*,*" Height="34" Margin="-2,0,-2,7">
+                    <Button Grid.Column="0" Classes="memory" Content="{Binding AngleUnitLabel}" Command="{Binding ToggleAngleUnitCommand}" />
+                    <Button Grid.Column="1" Classes="memory" Content="F-E" Command="{Binding ToggleScientificNotationCommand}" />
+                    <Button Grid.Column="2" Classes="memory" Content="MC" Command="{Binding ClearMemoryCommand}" />
+                    <Button Grid.Column="3" Classes="memory" Content="MR" Command="{Binding ReadMemoryCommand}" />
+                    <Button Grid.Column="4" Classes="memory" Content="M+" Command="{Binding AddMemoryCommand}" />
+                    <Button Grid.Column="5" Classes="memory" Content="M−" Command="{Binding SubtractMemoryCommand}" />
+                    <Button Grid.Column="6" Classes="memory" Content="MS" Command="{Binding SaveMemoryCommand}" />
+                </Grid>
+
+                <Grid Grid.Row="1" ColumnDefinitions="*,*" Height="39" Margin="-3,0,-3,6">
+                    <Button Grid.Column="0" Classes="category" Margin="3" Content="Тригонометрия">
+                        <Button.Flyout>
+                            <MenuFlyout FlyoutPresenterClasses="calculatorFlyout">
+                                <MenuItem Header="sin" Command="{Binding EngineeringFunctionCommand}" CommandParameter="sin" />
+                                <MenuItem Header="cos" Command="{Binding EngineeringFunctionCommand}" CommandParameter="cos" />
+                                <MenuItem Header="tan" Command="{Binding EngineeringFunctionCommand}" CommandParameter="tan" />
+                                <MenuItem Header="asin" Command="{Binding EngineeringFunctionCommand}" CommandParameter="asin" />
+                                <MenuItem Header="acos" Command="{Binding EngineeringFunctionCommand}" CommandParameter="acos" />
+                                <MenuItem Header="atan" Command="{Binding EngineeringFunctionCommand}" CommandParameter="atan" />
+                                <MenuItem Header="sinh" Command="{Binding EngineeringFunctionCommand}" CommandParameter="sinh" />
+                                <MenuItem Header="cosh" Command="{Binding EngineeringFunctionCommand}" CommandParameter="cosh" />
+                                <MenuItem Header="tanh" Command="{Binding EngineeringFunctionCommand}" CommandParameter="tanh" />
+                            </MenuFlyout>
+                        </Button.Flyout>
+                    </Button>
+                    <Button Grid.Column="1" Classes="category" Margin="3" Content="Функции">
+                        <Button.Flyout>
+                            <MenuFlyout FlyoutPresenterClasses="calculatorFlyout">
+                                <MenuItem Header="|x|" Command="{Binding EngineeringFunctionCommand}" CommandParameter="abs" />
+                                <MenuItem Header="⌊x⌋" Command="{Binding EngineeringFunctionCommand}" CommandParameter="floor" />
+                                <MenuItem Header="⌈x⌉" Command="{Binding EngineeringFunctionCommand}" CommandParameter="ceil" />
+                                <MenuItem Header="rand" Command="{Binding EngineeringFunctionCommand}" CommandParameter="rand" />
+                                <MenuItem Header="→dms" Command="{Binding EngineeringFunctionCommand}" CommandParameter="dms" />
+                                <MenuItem Header="→deg" Command="{Binding EngineeringFunctionCommand}" CommandParameter="deg" />
+                            </MenuFlyout>
+                        </Button.Flyout>
+                    </Button>
+                </Grid>
+
+                <Grid Grid.Row="2" RowDefinitions="*,*,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*"
+                      Margin="-3,-2,-3,-4">
+                    <Button Grid.Row="0" Grid.Column="0" Classes="function" Margin="3" Content="{Binding SecondFunctionLabel}"
+                            Command="{Binding ToggleSecondFunctionCommand}" />
+                    <Button Grid.Row="0" Grid.Column="1" Classes="function" Margin="3" Content="π"
+                            Command="{Binding EngineeringConstantCommand}" CommandParameter="pi" />
+                    <Button Grid.Row="0" Grid.Column="2" Classes="function" Margin="3" Content="e"
+                            Command="{Binding EngineeringConstantCommand}" CommandParameter="e" />
+                    <Button Grid.Row="0" Grid.Column="3" Classes="function" Margin="3" Content="AC"
+                            Command="{Binding ClearAllCommand}" />
+                    <Button Grid.Row="0" Grid.Column="4" Classes="function" Margin="3" Content="DEL"
+                            Command="{Binding ClearCommand}" />
+
+                    <Button Grid.Row="1" Grid.Column="0" Classes="function" Margin="3" Content="x²"
+                            Command="{Binding SquareCommand}" />
+                    <Button Grid.Row="1" Grid.Column="1" Classes="function" Margin="3" Content="1/x"
+                            Command="{Binding EngineeringReciprocalCommand}" />
+                    <Button Grid.Row="1" Grid.Column="2" Classes="function" Margin="3" Content="round"
+                            Command="{Binding EngineeringFunctionCommand}" CommandParameter="round" />
+                    <Button Grid.Row="1" Grid.Column="3" Classes="function" Margin="3" Content="exp"
+                            Command="{Binding EngineeringFunctionCommand}" CommandParameter="exp" />
+                    <Button Grid.Row="1" Grid.Column="4" Classes="function" Margin="3" Content="mod"
+                            Command="{Binding EngineeringModuloCommand}" />
+
+                    <Button Grid.Row="2" Grid.Column="0" Classes="function" Margin="3" Content="²√x"
+                            Command="{Binding EngineeringFunctionCommand}" CommandParameter="sqrt" />
+                    <Button Grid.Row="2" Grid.Column="1" Classes="number" Margin="3" Content="("
+                            Command="{Binding EngineeringTokenCommand}" CommandParameter="(" />
+                    <Button Grid.Row="2" Grid.Column="2" Classes="number" Margin="3" Content=")"
+                            Command="{Binding EngineeringTokenCommand}" CommandParameter=")" />
+                    <Button Grid.Row="2" Grid.Column="3" Classes="function" Margin="3" Content="n!"
+                            Command="{Binding EngineeringFactorialCommand}" />
+                    <Button Grid.Row="2" Grid.Column="4" Classes="operator" Margin="3" Content="÷"
+                            Command="{Binding DivisionCommand}" />
+
+                    <Button Grid.Row="3" Grid.Column="0" Classes="function" Margin="3" Content="xʸ"
+                            Command="{Binding EngineeringPowerCommand}" />
+                    <Button Grid.Row="3" Grid.Column="1" Classes="number" Margin="3" Content="7"
+                            Command="{Binding NumberCommand}" CommandParameter="7" />
+                    <Button Grid.Row="3" Grid.Column="2" Classes="number" Margin="3" Content="8"
+                            Command="{Binding NumberCommand}" CommandParameter="8" />
+                    <Button Grid.Row="3" Grid.Column="3" Classes="number" Margin="3" Content="9"
+                            Command="{Binding NumberCommand}" CommandParameter="9" />
+                    <Button Grid.Row="3" Grid.Column="4" Classes="operator" Margin="3" Content="×"
+                            Command="{Binding MultiplicationCommand}" />
+
+                    <Button Grid.Row="4" Grid.Column="0" Classes="function" Margin="3" Content="10ˣ"
+                            Command="{Binding EngineeringFunctionCommand}" CommandParameter="pow10" />
+                    <Button Grid.Row="4" Grid.Column="1" Classes="number" Margin="3" Content="4"
+                            Command="{Binding NumberCommand}" CommandParameter="4" />
+                    <Button Grid.Row="4" Grid.Column="2" Classes="number" Margin="3" Content="5"
+                            Command="{Binding NumberCommand}" CommandParameter="5" />
+                    <Button Grid.Row="4" Grid.Column="3" Classes="number" Margin="3" Content="6"
+                            Command="{Binding NumberCommand}" CommandParameter="6" />
+                    <Button Grid.Row="4" Grid.Column="4" Classes="operator" Margin="3" Content="−"
+                            Command="{Binding SubtractionCommand}" />
+
+                    <Button Grid.Row="5" Grid.Column="0" Classes="function" Margin="3" Content="log"
+                            Command="{Binding EngineeringFunctionCommand}" CommandParameter="log" />
+                    <Button Grid.Row="5" Grid.Column="1" Classes="number" Margin="3" Content="1"
+                            Command="{Binding NumberCommand}" CommandParameter="1" />
+                    <Button Grid.Row="5" Grid.Column="2" Classes="number" Margin="3" Content="2"
+                            Command="{Binding NumberCommand}" CommandParameter="2" />
+                    <Button Grid.Row="5" Grid.Column="3" Classes="number" Margin="3" Content="3"
+                            Command="{Binding NumberCommand}" CommandParameter="3" />
+                    <Button Grid.Row="5" Grid.Column="4" Classes="operator" Margin="3" Content="+"
+                            Command="{Binding AdditionCommand}" />
+
+                    <Button Grid.Row="6" Grid.Column="0" Classes="function" Margin="3" Content="ln"
+                            Command="{Binding EngineeringFunctionCommand}" CommandParameter="ln" />
+                    <Button Grid.Row="6" Grid.Column="1" Classes="function" Margin="3" Content="±"
+                            Command="{Binding ChangeSymbolCommand}" />
+                    <Button Grid.Row="6" Grid.Column="2" Classes="number" Margin="3" Content="0"
+                            Command="{Binding NumberCommand}" CommandParameter="0" />
+                    <Button Grid.Row="6" Grid.Column="3" Classes="number" Margin="3" Content="."
+                            Command="{Binding NumberCommand}" CommandParameter="." />
+                    <Button Grid.Row="6" Grid.Column="4" Classes="equals" Margin="3" Content="="
+                            Command="{Binding EqualsCommand}" />
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <!-- History drawer -->
+        <Border Background="#650D1D33" IsVisible="{Binding IsHistoryOpen}" />
+        <Border VerticalAlignment="Bottom" Height="470" Background="#FFFFFF"
+                BorderBrush="#DCE5F1" BorderThickness="1,1,1,0"
+                CornerRadius="18,18,0,0" IsVisible="{Binding IsHistoryOpen}">
+            <Grid RowDefinitions="Auto,*,Auto" Margin="16,14,16,14">
+                <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="2,0,2,12">
+                    <StackPanel Spacing="1">
+                        <TextBlock Text="История вычислений" FontSize="22"  FontWeight="Bold" Margin="5,5,0,0" Foreground="#17263D" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Classes="headerAction" Content="Закрыть" Command="{Binding ToggleHistoryCommand}" />
+                </Grid>
+
+                <Grid Grid.Row="1">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" IsVisible="{Binding HasHistory}">
+                        <ItemsControl ItemsSource="{Binding HistoryItems}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="models:CalculationHistoryItem">
+                                    <Button Classes="historyItem" Click="HistoryItem_OnClick" Margin="0,0,0,8">
+                                        <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto">
+                                            <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Expression}"
+                                                       FontSize="18" Foreground="#596B83"
+                                                       TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Timestamp}"
+                                                       FontSize="14" Foreground="#8A98AA" Margin="8,0,0,0" />
+                                            <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding Result}"
+                                                       FontSize="24" Foreground="#17263D" FontWeight="SemiBold"
+                                                       HorizontalAlignment="Right" Margin="0,4,0,0" />
+                                        </Grid>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <TextBlock Text="История пока пуста" FontSize="20" Foreground="#8A98AA"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               IsVisible="{Binding IsHistoryEmpty}" />
+                </Grid>
+
+                <Button Grid.Row="2" Classes="clearHistory" Height="42" Margin="0,12,0,0"
+                        Content="Очистить" Command="{Binding ClearHistoryCommand}"
+                        IsEnabled="{Binding HasHistory}" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
